@@ -8,6 +8,7 @@ on:
 # Allow the workflow to publish to Pages.
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -48,5 +49,20 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # While the Pages source is "Deploy from a branch", GitHub also publishes
+      # the README on every push. Wait for that to finish so this deploy lands last.
+      - name: Wait for the automatic branch deploy
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 40); do
+            status=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA&event=dynamic" --jq '.workflow_runs[0].status // "none"')
+            echo "branch deploy: $status"
+            [ "$status" = "completed" ] && break
+            [ "$status" = "none" ] && [ "$i" -ge 4 ] && break
+            sleep 5
+          done
+
       - id: deployment
         uses: actions/deploy-pages@v4
