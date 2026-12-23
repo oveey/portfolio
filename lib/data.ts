@@ -23,8 +23,8 @@ export const profile = {
   ],
   stats: [
     { value: "5+", label: "Years designing" },
-    { value: "7", label: "Products shipped" },
-    { value: "6", label: "Industries" },
+    { value: "8", label: "Products shipped" },
+    { value: "7", label: "Industries" },
   ],
 } as const;
 
@@ -142,6 +142,18 @@ export const projects: Project[] = [
     liveLabel: "havameet.com",
     hasCaseStudy: false,
     accent: "#c5c91f",
+  },
+  {
+    slug: "dropeet",
+    title: "Dropeet",
+    subtitle: "A hyperlocal delivery platform for food, groceries and parcels, connecting customers, vendors and riders.",
+    category: "Delivery · Logistics",
+    year: "2026",
+    thumb: "/images/projects/dropeet.webp",
+    liveUrl: "https://www.dropeet.com/",
+    liveLabel: "dropeet.com",
+    hasCaseStudy: false,
+    accent: "#97c23c",
   },
   {
     slug: "saferoute",
