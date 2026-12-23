@@ -132,18 +132,6 @@ const gallery = (slug: string, files: [string, string][]) =>
 
 export const projects: Project[] = [
   {
-    slug: "avameet",
-    title: "AvaMeet",
-    subtitle: "A faith-based platform for Christian singles to connect, find guidance and build healthy relationships.",
-    category: "Dating · Community",
-    year: "2026",
-    thumb: "/images/projects/avameet.webp",
-    liveUrl: "https://www.havameet.com/",
-    liveLabel: "havameet.com",
-    hasCaseStudy: false,
-    accent: "#c5c91f",
-  },
-  {
     slug: "dropeet",
     title: "Dropeet",
     subtitle: "A hyperlocal delivery platform for food, groceries and parcels, connecting customers, vendors and riders.",
@@ -154,6 +142,18 @@ export const projects: Project[] = [
     liveLabel: "dropeet.com",
     hasCaseStudy: false,
     accent: "#97c23c",
+  },
+  {
+    slug: "avameet",
+    title: "AvaMeet",
+    subtitle: "A faith-based platform for Christian singles to connect, find guidance and build healthy relationships.",
+    category: "Dating · Community",
+    year: "2026",
+    thumb: "/images/projects/avameet.webp",
+    liveUrl: "https://www.havameet.com/",
+    liveLabel: "havameet.com",
+    hasCaseStudy: false,
+    accent: "#c5c91f",
   },
   {
     slug: "saferoute",
